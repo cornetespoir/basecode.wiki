@@ -17,3 +17,7 @@ Modifying the number of posts per page can help with testing pagination, especia
 
 Try to include one of every post type on your preview blog for testing. You can always delete them later if they don't match your theme's aesthetic.
 
+## Time to edit
+
+To create your own theme, you're going to need at least some understanding of HTML and CSS. I've included the MDN web docs overview of HTML in the wiki to start, but I will still cover a bit here as well. You do not need to be an expert, but the deeper understanding you have, the better quality your theme will be.
+
