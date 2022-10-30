@@ -4,7 +4,7 @@ Continuing from the HTML structure of the theme, what separates tumblr themes fr
 
 Because they are tumblr specific, if you try to copy and paste a tumblr themme onto a website outside of tumblr, it will not display things properly. 
 
-## blocks and variables 
+# blocks and variables 
 
 Blocks function like HTML tags and need opening and closing blocks. These give conditions to the content inside of it. All of the blocks look like this `{Block:Name}`
 
@@ -26,7 +26,7 @@ The *variable* `{NoteCount}` contains the number of notes a post has
 Remember the conditions for blocks will apply to everything inside of it. If I forgot to close the block, if a post has 0 notes, it will think everything under it needs to be hidden too! This will also affect closing HTML tags, causing the entire theme to break under the post. __Please close your blocks!__
 
 
-# User info
+## User info
 
 An important part of blog themes is displaying the user's profile picture, description, and the links necessary to navigate their blog. Since you can customize what parts of your blog info you can show/hide, tumblr has a lot of blocks and variables for this.
 
@@ -80,7 +80,7 @@ More info on how these blocks are working:
 `{block:HasPages}` is only checking for pages existing.  putting the link in here without the Pages block will not give you all the custom pages.
 `{block:Pages}` is only handling a list of all of the pages. You could technically use this without HasPages, but it will try to render something even when someone doesn't have any pages which can mess up the theme.
 
-#### Localized strings
+### Localized strings
 
 Not traditional blocks and vairables, but [localized strings](https://www.tumblr.com/docs/en/localizing_themes) are used like variables and contain content that will change based on the user's language! 
 
