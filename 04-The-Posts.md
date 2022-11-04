@@ -18,7 +18,7 @@ This is how I usually structure my posts. This way, all posts will be inside of 
 
 Before NPF, there were only separate post types. The modern post editor is capable of supporting any kind of content you want to give it. You can have a video, audio, text, and photos in one post if you want to. But before that they were all separated. While tumblr is moving forward with NPF, legacy posts are still supported and therefore need to be included in themes too. All NPF posts are considered Text posts. 
 
-A theme is able to render those separated posts with the post type blocks, which are all listed on the tumblr theme docs. 
+A theme is able to render those separated posts with the post type blocks, which are all listed on tumblr's theme docs. 
 
 (will finish later)
 
