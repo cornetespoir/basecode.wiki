@@ -1,1 +1,0 @@
-[02 How the theme is built](https://github.com/cornetespoir/basecode/wiki/02-How-the-theme-is-built)
