@@ -120,6 +120,18 @@ Reblogs works exactly like Posts and Pages does where all of the HTML inside of 
 
 ```{block:IsDeactivated} {/block:IsDeactivated}``` and ```{block:IsActive} {/block:IsActive}``` can help add additional styling for blogs (in this case, we can add "deactivated" on hover like the dashboard by adding an inactive class). 
 
-(will finish later)
+
+# Photos
+While text posts will be the primary post types going forward, the other post types are still important. Arguably the next most important post type to support is photos.
+
+While creating a photo post is just under "photo", there are multiple photo types. 
+
+## [Photo Posts](https://www.tumblr.com/docs/en/custom_themes#photo-posts)
+
+## [Photoset Posts](https://www.tumblr.com/docs/en/custom_themes#photoset-posts)
+
+### [Panorama Posts](https://www.tumblr.com/docs/en/custom_themes#panorama-posts)
+
+This is a very rare post type (in my experience), but if you want your theme to be accepted in the theme garden, you will still need to support it, but it will basically look the same as a regular photo post.
 
 
