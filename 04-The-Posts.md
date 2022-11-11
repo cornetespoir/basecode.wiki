@@ -126,12 +126,26 @@ While text posts will be the primary post types going forward, the other post ty
 
 While creating a photo post is just under "photo", there are multiple photo types. 
 
-## [Photo Posts](https://www.tumblr.com/docs/en/custom_themes#photo-posts)
+[Photo Posts](https://www.tumblr.com/docs/en/custom_themes#photo-posts) are pretty straight forward
 
-## [Photoset Posts](https://www.tumblr.com/docs/en/custom_themes#photoset-posts)
+The simplest way to implement these is
+```HTML
+         {block:Photo}
+            <img src="{PhotoURL-HighRes}" alt="{photoalt}" class="photos">
+        {/block:Photo}
 
-### [Panorama Posts](https://www.tumblr.com/docs/en/custom_themes#panorama-posts)
+        {block:Photoset}
+            {Photoset}
+        {/block:Photoset}
+            
+        {block:Panorama}
+            <img src="{photourl-panorama}" alt="{photoalt}">
+        {/block:Panorama}
+```
+Keep in mind that all photo posts will only exist for legacy post types. Going forward, any posts made with the beta editor or on mobile will actually be NPF posts, so classes/styling you apply to these photo post types will not apply to the NPF posts. 
 
-This is a very rare post type (in my experience), but if you want your theme to be accepted in the theme garden, you will still need to support it, but it will basically look the same as a regular photo post.
+If you want to support NPF styling, you should include the ```{NewPostStyles}``` variable, which will add a stylesheet to your theme that covers NPF font families, colors, and photo styling.
+
+[Panorama Posts](https://www.tumblr.com/docs/en/custom_themes#panorama-posts) are a pretty rare post type (in my experience), but if you want your theme to be accepted in the theme garden, you will still need to support it. 
 
 
