@@ -19,9 +19,9 @@ For example, you can display a post's note count with the variable `{NoteCount}`
 
 A review:
 
-The *variable* `{NoteCount}` contains the number of notes a post has
+The variable `{NoteCount}` contains the number of notes a post has
 
-`{Block:NoteCount}` is the condition "Does this post has notes?" and if the NoteCount is greater than 0, it will display the NoteCount variable that's inside it. If not, then it will skip over the code and not display anything.
+The block `{Block:NoteCount}` represents the condition "Does this post have notes?" and if the NoteCount is greater than 0, it will display the NoteCount variable that's inside it. If not, then it will skip over the code and not display anything.
 
 Remember the conditions for blocks will apply to everything inside of it. If I forgot to close the block, if a post has 0 notes, it will think everything under it needs to be hidden too! This will also affect closing HTML tags, causing the entire theme to break under the post. __Please close your blocks!__
 
