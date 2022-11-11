@@ -6,9 +6,9 @@ Because they are tumblr specific, if you try to copy and paste a tumblr themme o
 
 # blocks and variables 
 
-Blocks function like HTML tags and need opening and closing blocks. These give conditions to the content inside of it. All of the blocks look like this `{Block:Name}`
+Blocks function like HTML tags and need opening and closing blocks. These give conditions to the content inside of it. All of the blocks look like this `{Block:Name}`. Everything inside of the block will only be rendered if those conditions are met. 
 
-Variables are not containers and represent content that will be rendered on the page. These do not need to be closed and will look like this `{Variable}`
+Variables represent content that will be rendered on the page. These do not need to be closed and will look like this `{Variable}`
 
 For example, you can display a post's note count with the variable `{NoteCount}`. You can hide the note count of a post when there are 0 notes by wrapping your note count with the `{Block:NoteCount}` block.
 ```HTML
@@ -21,10 +21,18 @@ A review:
 
 The *variable* `{NoteCount}` contains the number of notes a post has
 
-`{Block:NoteCount}`  conditionally renders the notes if the NoteCount is greater than 0 
+`{Block:NoteCount}` is the condition "Does this post has notes?" and if the NoteCount is greater than 0, it will display the NoteCount variable that's inside it. If not, then it will skip over the code and not display anything.
 
 Remember the conditions for blocks will apply to everything inside of it. If I forgot to close the block, if a post has 0 notes, it will think everything under it needs to be hidden too! This will also affect closing HTML tags, causing the entire theme to break under the post. __Please close your blocks!__
 
+If you are familiar with JS, there are some blocks that function very similar to components. These will repeat the code inside of it for every instance that the condition is met. For example, you can have up to 15 posts per page on a blog. Using the Posts block, you only need to write the HTML for a post once and the code inside of the block will be reused for each post. 
+
+```HTML
+{block:Posts}
+<article></article>
+{/block:Posts}
+```
+If you are on a page with 7 posts, then you will see 7 <article> tags. If there are 3, there will only be 3.
 
 ## User info
 
@@ -79,6 +87,7 @@ A very common way to let a user create custom links is to create text inputs in 
 More info on how these blocks are working:
 `{block:HasPages}` is only checking for pages existing.  putting the link in here without the Pages block will not give you all the custom pages.
 `{block:Pages}` is only handling a list of all of the pages. You could technically use this without HasPages, but it will try to render something even when someone doesn't have any pages which can mess up the theme.
+
 
 ### Localized strings
 
