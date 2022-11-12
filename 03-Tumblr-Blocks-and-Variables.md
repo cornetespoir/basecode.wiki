@@ -30,7 +30,7 @@ If you are familiar with JS, there are some blocks that function very similar to
 <article></article>
 {/block:Posts}
 ```
-If you are on a page with 7 posts, then you will see 7 <article> tags. If there are 3, there will only be 3.
+If you are on a page with 7 posts, then you will see 7 `<article>` tags. If there are 3, there will only be 3.
 
 ## User info
 
