@@ -17,8 +17,6 @@ For example, you can display a post's note count with the variable `{NoteCount}`
 {/block:NoteCount}
 ```
 
-A review:
-
 The variable `{NoteCount}` contains the number of notes a post has
 
 The block `{Block:NoteCount}` represents the condition "Does this post have notes?" and if the NoteCount is greater than 0, it will display the NoteCount variable that's inside it. If not, then it will skip over the code and not display anything.
