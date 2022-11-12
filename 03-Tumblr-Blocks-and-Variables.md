@@ -111,7 +111,7 @@ They are rendered the same way HasPages and Posts work
          </div>
    {/block:HasHighlightedPosts}
 ```
-For the purpose of this base code, I am only supporting images, but this can be customized further to include more content! 
+For the purpose of this base code, I am only supporting images, but this can be customized further to include more content.
 
 It's important to wrap your highlighted post container *inside* of you HasHighlightedPosts block, that way it will only be rendered if the blog has highlighted posts (not all do!). Otherwise, you will have an empty div that can potentially mess up the layout of nearby elements. 
 
@@ -119,16 +119,17 @@ It's important to wrap your highlighted post container *inside* of you HasHighli
 
 ## PostType and TagsAsClasses
 
-`{PostType}` and `{TagsAsClasses}`are both very powerful variables for styling your posts. PostType will return a string of that you can use to select posts by their specific type. 
+`{PostType}` and `{TagsAsClasses}`are both very powerful variables for styling your posts. PostType will return a string that you can use to select posts by their specific type. 
 
 This base code uses it as a class ``` <article class="{posttype}-post posts">```
+
 In this example, if a post is a photo post, the class will end up being photo-post. Then we create a photo-post class in our CSS. This is especially useful for posts that might require more specific styling that don't need to apply to the other post types (like quote or answer posts). 
 
 TagsAsClasses will create strings based on the tags of that individual post. I use this in one of my portfolio themes to allow users to determine the size of their posts based on those tags. That theme has a .large class, so if a user tags their post as #large, then that class will now apply to that post. 
 
 Keep in mind that people can put whatever they want in their tags, so you might want to add something unique before this variable to avoid duplicates. Something like this:
 ```HTML
-<article class="{posttype}-post posts-tagged-{TagsAsClasses}">
+<article class="{posttype}-post post-tagged-{TagsAsClasses}">
 ```
 Here's what both of these look like in action when inspecting a photo post with the #gif tag
 
@@ -165,7 +166,7 @@ Then it will appear on top of the ask box:
 
 **Localized strings**
 
-Not traditional blocks and vairables, but [localized strings](https://www.tumblr.com/docs/en/localizing_themes) are used like variables and contain content that will change based on the user's language! 
+Not traditional blocks and vairables, but [localized strings](https://www.tumblr.com/docs/en/localizing_themes) are used like variables and contain content that will change based on the user's language.
 
 
 Now that you have a better understanding of how blocks and variables are used, we can move on to the most important part of a tumblr theme.
