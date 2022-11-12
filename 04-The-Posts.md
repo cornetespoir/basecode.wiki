@@ -206,3 +206,61 @@ This functions very similarly to the text posts, but uses the Caption variable i
         </div>
 ``` 
 
+# Post Info
+
+After you have supported all of your post types and added your captions, users will usually expect to see how many notes as post has, the date it was posted on, tags, and like/reblog buttons. These can go anywhere, but for this base code they are all at the bottom of the post, similar to the dashboard. 
+
+I wrapped everything except the tags with the `Date` block. 
+
+```HTML
+  {block:Date}
+            <div class="info flex align-center">
+                <div class="perma-info">
+                    <a href="/day/{Year}/{MonthNumberWithZero}/{dayofmonthwithzero}">Posted on {ShortMonth} {DayofMonth}, {Year} </a>
+                {block:NoteCount} with
+	            <a href="{permalink}">{NoteCountWithLabel}</a>
+	            {/block:NoteCount}
+	            {block:permalinkpage}
+                <br>
+                {block:rebloggedfrom}
+                    <a href="{reblogparenturl}">
+                        from {reblogparentname}
+                    </a> 
+                    <a href="{reblogrooturl}">
+                        posted by {reblogrootname} 
+                    </a>
+                {/block:rebloggedfrom}
+                {/block:permalinkpage}
+            </div>
+            <div class="like-and-reblog flex align-center">    
+                {ReblogButton} {LikeButton}
+            </div>
+            </div>
+        {/block:Date}
+```
+
+This is because all custom pages are considered text posts and will follow the same blocks + variables as your regular theme's posts. Only blog posts will have dates, though, so this will prevent any post info styling from appearing on the ask, submit, or custom pages.
+
+Day pages aren't used often, but I included a link to them here using `/day/{Year}/{MonthNumberWithZero}/{dayofmonthwithzero}`. An easier way to add this, though, is using one of the day page [localized strings](https://www.tumblr.com/docs/en/localizing_themes).
+
+There are a ton of different options for wording, and whether or not you want to include a link or class to the text:
+
+![image](https://user-images.githubusercontent.com/35387318/201447644-0622ceb4-1154-482b-9fe4-685b523b1cbf.png)
+
+These are kind of lengthy, though, so you can keep the custom made link that I included in the base code if you would prefer your own phrasing/styling.
+
+lastly we have tags and post notes
+
+```HTML
+
+ {block:Hastags}
+            <div class="tags">
+                {block:Tags}
+                <a href="{TagURL}">#{Tag}</a>
+                {/block:Tags}
+            </div>
+ {/block:Hastags}
+ {PostNotes}
+```
+
+Most of the formatting for these are done in the theme's CSS! So there is not much to the HTML here. Instead of just `{TagURL}`, though, you can use `{TagURLChrono}` to reverse the order of the tagged posts. 
