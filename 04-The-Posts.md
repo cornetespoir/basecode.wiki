@@ -126,8 +126,6 @@ While text posts will be the primary post types going forward, the other post ty
 
 While creating a photo post is just under "photo", there are multiple photo types. 
 
-[Photo Posts](https://www.tumblr.com/docs/en/custom_themes#photo-posts) are pretty straight forward
-
 The simplest way to implement these is
 ```HTML
          {block:Photo}
@@ -142,10 +140,41 @@ The simplest way to implement these is
             <img src="{photourl-panorama}" alt="{photoalt}">
         {/block:Panorama}
 ```
-Keep in mind that all photo posts will only exist for legacy post types. Going forward, any posts made with the beta editor or on mobile will actually be NPF posts, so classes/styling you apply to these photo post types will not apply to the NPF posts. 
+Keep in mind that all photo posts are for legacy post types. Going forward, any posts made with the beta editor or on mobile will actually be NPF posts, so classes/styling you apply to these photo post types will not apply to the NPF posts. 
 
 If you want to support NPF styling, you should include the ```{NewPostStyles}``` variable, which will add a stylesheet to your theme that covers NPF font families, colors, and photo styling.
 
 [Panorama Posts](https://www.tumblr.com/docs/en/custom_themes#panorama-posts) are a pretty rare post type (in my experience), but if you want your theme to be accepted in the theme garden, you will still need to support it. 
 
+# Captions
+
+We have original posts and reblog trails for text posts, but what about all the other post types? That's where the Caption block comes in. 
+
+```HTML
+   {block:Caption}
+            <div class="caption {block:notreblog} original-post {/block:notreblog}">
+            {block:notreblog}
+            {Caption}
+            {/block:notreblog}
+            {block:Rebloggedfrom}
+                <div class="reblog-list">
+                {block:Reblogs}
+                <div class="reblogs">
+                    <div class="reblog-header">
+                        <a href="{permalink}" {block:isdeactivated}class="inactive"{/block:isdeactivated}>
+                                {username}
+                            </a>
+                    </div>
+                    <div class="reblog-content">
+                        {Body}
+                    </div>
+                </div>
+                {/block:Reblogs}
+            </div>
+            {/block:RebloggedFrom}
+        </div>
+        {/block:Caption}
+```
+
+This functions very similarly to the text posts, but uses the Caption variable instead of only Body
 
