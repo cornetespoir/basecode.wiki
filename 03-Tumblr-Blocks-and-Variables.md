@@ -82,7 +82,7 @@ A very common way to let a user create custom links is to create text inputs in 
 {block:HasPages} <!-- closing HasPages block -->
 ```
 
-More info on how these blocks are working:
+How it works:
 `{block:HasPages}` is only checking for pages existing.  putting the link in here without the Pages block will not give you all the custom pages.
 `{block:Pages}` is only handling a list of all of the pages. You could technically use this without HasPages, but it will try to render something even when someone doesn't have any pages which can mess up the theme.
 
