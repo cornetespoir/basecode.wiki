@@ -88,6 +88,80 @@ More info on how these blocks are working:
 `{block:HasPages}` is only checking for pages existing.  putting the link in here without the Pages block will not give you all the custom pages.
 `{block:Pages}` is only handling a list of all of the pages. You could technically use this without HasPages, but it will try to render something even when someone doesn't have any pages which can mess up the theme.
 
+# Useful blocks + variables
+
+These aren't required, but are extremely useful in creating unique and customizable themes!
+
+## Highlighted  and Related Posts
+
+This base code utilizes the highlighted post blocks to showcase the posts that will typically appear at the top of your dashboard/mobile theme. On the preview blog, these appear under the sidebar
+
+![image](https://user-images.githubusercontent.com/35387318/201445215-dbc21a7d-8389-4295-89e4-292663021e25.png)
+
+They are rendered the same way HasPages and Posts work
+
+```HTML
+  {block:HasHighlightedPosts}
+        <div id="highlighted">
+            {block:HighlightedPosts}
+               <a href="{Permalink}">
+                   <img src="{PhotoURL-250}" alt="{PhotoAlt}">
+               </a>
+             {/block:HighlightedPosts}
+         </div>
+   {/block:HasHighlightedPosts}
+```
+For the purpose of this base code, I am only supporting images, but this can be customized further to include more content! 
+
+It's important to wrap your highlighted post container *inside* of you HasHighlightedPosts block, that way it will only be rendered if the blog has highlighted posts (not all do!). Otherwise, you will have an empty div that can potentially mess up the layout of nearby elements. 
+
+[Related Posts](https://www.tumblr.com/docs/en/custom_themes#related-posts) function the same way!
+
+## PostType and TagsAsClasses
+
+`{PostType}` and `{TagsAsClasses}`are both very powerful variables for styling your posts. PostType will return a string of that you can use to select posts by their specific type. 
+
+This base code uses it as a class ``` <article class="{posttype}-post posts">```
+In this example, if a post is a photo post, the class will end up being photo-post. Then we create a photo-post class in our CSS. This is especially useful for posts that might require more specific styling that don't need to apply to the other post types (like quote or answer posts). 
+
+TagsAsClasses will create strings based on the tags of that individual post. I use this in one of my portfolio themes to allow users to determine the size of their posts based on those tags. That theme has a .large class, so if a user tags their post as #large, then that class will now apply to that post. 
+
+Keep in mind that people can put whatever they want in their tags, so you might want to add something unique before this variable to avoid duplicates. Something like this:
+```HTML
+<article class="{posttype}-post posts-tagged-{TagsAsClasses}">
+```
+Here's what both of these look like in action when inspecting a photo post with the #gif tag
+
+![image](https://user-images.githubusercontent.com/35387318/201445794-79bc85cb-64b8-42c2-8038-132234c32c1c.png)
+
+## No Posts and Page blocks
+
+{block:NoPosts} can be used to render  content whenever there are no posts yet on that blog. This can be used in addition to {block:NoSearchResults}
+
+Similarly, you can use blocks to render content different content on tag, search, permalink, home, and index pages.
+
+If I wanted to display an intro *only* on the homepage (page 1), I can put
+
+```HTML
+{block:HomePage}
+<p>Hello!</p>
+{/block:HomePage}
+```
+If I wanted something to only appear on index pages (meaning this will not appear on tag, search, or permalink pages), I would follow the same format as above but with {block:Index}.
+
+Permalink pages are individual posts, usually after clicking on the note count or post date. These will usually have extra info on them like the list of who liked/reblogged that post. 
+
+You can also style the ask and submit pages! All pages (other than custom layout pages and the archive) will be rendered as a text post. You can use {block:AskPage} to add additional content to your ask page. 
+If I put it here, for example:
+
+![image](https://user-images.githubusercontent.com/35387318/201446325-0a28d179-ba06-4026-913f-2ece4a97d133.png)
+
+Then it will appear on top of the ask box:
+
+![image](https://user-images.githubusercontent.com/35387318/201446370-28ad16f1-c174-4e57-a947-81ec099639da.png)
+
+
+***
 
 ### Localized strings
 
