@@ -114,3 +114,8 @@ is less clear than this
 <article></article>
 </main>
 ```
+
+***
+This theme is fully functional without editing any code, so you don't need any HTML or CSS knowledge to use it. If you want to edit, and especially if you want to use this to make your own themes, I highly encourage you to get as familiar with HTML and CSS as possible. I recommend MDN web docs for more in depth explanations, but you can also use w3schools for very simple explanations. 
+
+CSS-tricks is also very useful!
