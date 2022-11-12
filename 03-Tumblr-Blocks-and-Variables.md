@@ -1,10 +1,10 @@
-_**Make sure you read the official theme docs!**_
+_**Make sure you read the official theme docs for a more complete list of blocks and variables!**_
 
 Continuing from the HTML structure of the theme, what separates tumblr themes from regular HTML documents are the blocks and variables. These are unique to tumblr, and are required for displaying a user's blog info and posts. 
 
 Because they are tumblr specific, if you try to copy and paste a tumblr themme onto a website outside of tumblr, it will not display things properly. 
 
-# blocks and variables 
+# Blocks vs Variables 
 
 Blocks function like HTML tags and need opening and closing blocks. These give conditions to the content inside of it. All of the blocks look like this `{Block:Name}`. Everything inside of the block will only be rendered if those conditions are met. 
 
@@ -88,7 +88,9 @@ More info on how these blocks are working:
 `{block:HasPages}` is only checking for pages existing.  putting the link in here without the Pages block will not give you all the custom pages.
 `{block:Pages}` is only handling a list of all of the pages. You could technically use this without HasPages, but it will try to render something even when someone doesn't have any pages which can mess up the theme.
 
-# Useful blocks + variables
+***
+
+# Extra blocks and variables
 
 These aren't required, but are extremely useful in creating unique and customizable themes!
 
@@ -163,7 +165,7 @@ Then it will appear on top of the ask box:
 
 ***
 
-### Localized strings
+**Localized strings**
 
 Not traditional blocks and vairables, but [localized strings](https://www.tumblr.com/docs/en/localizing_themes) are used like variables and contain content that will change based on the user's language! 
 
