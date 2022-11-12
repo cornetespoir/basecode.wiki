@@ -29,12 +29,12 @@ Opt for classes instead. If you must use an ID, you can use the built in ID vari
 
 # Post Types
 
-Before NPF, there were only separate post types. The modern post editor is capable of supporting any kind of content you want to give it. You can have a video, audio, text, and photos in one post if you want to. But before that they were all separated. While tumblr is moving forward with NPF, legacy posts are still supported and therefore need to be included in themes too. All NPF posts are considered Text posts. 
+Before NPF, there were only separate post types. The modern post editor is capable of supporting any kind of content you want to give it. You can have a video, audio, text, and photos in one post if you want to. While tumblr is moving forward with NPF, legacy posts are still supported and therefore need to be included in themes too. All NPF posts are considered Text posts. 
 
 A theme is able to render those separated posts with the post type blocks, which are all listed on tumblr's theme docs. 
 
 ## Text Posts
-Text posts are the most widely used post type, and will soon be the only "post type" following the launch of the new post editor (NPF posts are considered text posts). 
+Text posts are the most widely used post type, and will soon be the only "post type" following the launch of the new post editor (again, NPF posts are considered text posts). 
 
 The blocks and variables listed on the theme docs for text posts are [{block:Text}, {Title}, and {Body}](https://www.tumblr.com/docs/en/custom_themes#text-posts), and can be used like this:
 
@@ -100,7 +100,7 @@ Let's take a look at the basic structure of a text post with the reblog chain:
         {/block:Text}
 ```
 
-Here we are using the basic blocks and variables for original posts
+Here we are using the basic blocks and variables for _**original **_posts
 ```HTML
  {block:Notreblog}
     <div class="caption original-post">
@@ -120,7 +120,7 @@ Reblogs works exactly like Posts and Pages does where all of the HTML inside of 
 
 ```{block:IsDeactivated} {/block:IsDeactivated}``` and ```{block:IsActive} {/block:IsActive}``` can help add additional styling for blogs (in this case, we can add "deactivated" on hover like the dashboard by adding an inactive class). 
 
-We can consolidate this more with captions and answer post replies! I will cover that below in the captions section.
+We can consolidate this more with captions and answer post replies! This text post code is fine as is, but [I included an explanation of a shorter version in the captions section](https://github.com/cornetespoir/basecode/wiki/04-The-Posts#captions).
 
 
 # Photos
