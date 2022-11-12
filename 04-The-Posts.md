@@ -69,7 +69,7 @@ NotReblog used for content you want to appear on Original posts only. if a post 
 
 RebloggedFrom is the reblog equivalent of NotReblog.
 
-Let's take a look at this base code's text posts
+Let's take a look at the basic structure of a text post with the reblog chain:
 
 ```HTML
             {block:Text}
@@ -119,6 +119,8 @@ Just using {Body} will give you the old post format, the blockquotes. These aren
 Reblogs works exactly like Posts and Pages does where all of the HTML inside of it will be repeated based on how many reblogged replies there are.
 
 ```{block:IsDeactivated} {/block:IsDeactivated}``` and ```{block:IsActive} {/block:IsActive}``` can help add additional styling for blogs (in this case, we can add "deactivated" on hover like the dashboard by adding an inactive class). 
+
+We can consolidate this more with captions and answer post replies! I will cover that below in the captions section.
 
 
 # Photos
@@ -176,5 +178,31 @@ We have original posts and reblog trails for text posts, but what about all the 
         {/block:Caption}
 ```
 
-This functions very similarly to the text posts, but uses the Caption variable instead of only Body
+This functions very similarly to the text posts, but uses the Caption variable instead of only Body. So, instead of listing these all separately, we can combine all of these and use the Text and Caption post blocks to render the content as needed
+
+``` HTML
+   <div class="caption {block:notreblog} original-post {/block:notreblog}">
+            {block:Text}
+                {block:Title}<h2>{Title}</h2>{/block:Title}
+            {/block:Text}
+            {block:notreblog}
+            {block:caption}{Caption}{/block:caption}
+            {block:Text}{body}{/block:Text}
+            {/block:notreblog}
+            {block:Rebloggedfrom}
+                {block:Reblogs}
+                <div class="reblogs">
+                    <div class="reblog-header">
+                        <a href="{permalink}" {block:isdeactivated}class="inactive"{/block:isdeactivated}>
+                                {username}
+                            </a>
+                    </div>
+                    <div class="reblog-content">
+                        {Body}
+                    </div>
+                </div>
+                {/block:Reblogs}
+            {/block:RebloggedFrom}
+        </div>
+``` 
 
