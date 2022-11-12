@@ -1,4 +1,4 @@
-We've covered how the theme is built, what the blocks and variables are, and how the posts are rendered on the page. This only covers the structure, though, it still needs styling and customization options.
+We've covered how the theme is built, what the blocks and variables are, and how the posts are rendered on the page. This covers the structure, but it still needs styling and customization options.
 
 The CSS I included in the base code utilizes CSS variables. This makes it a little easier to control the classes instead of having a bunch of blocks and variables everywhere. Also, this allows you to create external stylesheets. You just need to include the :root selector in your <style> tag, and everything else can be in an external stylesheet and still be compatible with the theme options. 
 
@@ -31,9 +31,9 @@ Then we can use that custom block like {block:ifFullBackground} or {block:ifNotF
 ***
 
 
-Text options are also very powerful. Most of the time I see it used for captions, labels, or extra links. But it can even be used for custom widths, borders, and etc! 
+Text options are also very powerful. Most of the time I see it used for captions, labels, or extra links. But it can even be used for custom widths, borders, etc! 
 
-However, this leaves a lot of room open for user error. If you want users to have a custom border style, you could have a {text:border style} option, and use border-style: {text:border style} in your css. but what if the user doesn't know the valid CSS values for borders? 
+As nice as that is for user customization, this leaves a lot of room open for user error. If you want users to have a custom border style, you could have a {text:border style} option, and use border-style: {text:border style} in your css. but what if the user doesn't know the valid CSS values for borders? 
 
 In these cases, it might be better to use a select option. We can still give users more control than just an on/off switch, but not so much control that they potentially add invalid CSS. This is how it would look:
 
