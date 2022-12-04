@@ -127,9 +127,10 @@ In this example, if a post is a photo post, the class will end up being photo-po
 
 TagsAsClasses will create strings based on the tags of that individual post. I use this in one of my portfolio themes to allow users to determine the size of their posts based on those tags. That theme has a .large class, so if a user tags their post as #large, then that class will now apply to that post. 
 
-Keep in mind that people can put whatever they want in their tags, so you might want to add something unique before this variable to avoid duplicates. Something like this:
+Keep in mind that people can put whatever they want in their tags, so make sure the classes in your theme would not create a duplicate class name
+
 ```HTML
-<article class="{posttype}-post post-tagged-{TagsAsClasses}">
+<article class="{posttype}-post {TagsAsClasses}">
 ```
 Here's what both of these look like in action when inspecting a photo post with the #gif tag
 
